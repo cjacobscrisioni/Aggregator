@@ -48,7 +48,7 @@ container mutations {
 	unit<uint32> mobile_broadband_speeds_2025: storagename = "%projdir%/data_mutations/performance_mobile_tiles_2025_avg_laea.parquet", storagetype = "gdal.vect", dialogdata = "LambertEA";
 	
 	
-	unit<uint32> eea_years:= range(uint32, 0, 4) {attribute<string> year:= string(id(.)+2020); attribute<string> Label:= 'y'+year;}
+	unit<uint32> eea_years:= range(uint32, 0, 8) {attribute<string> year:= string(id(.)+2016); attribute<string> Label:= 'y'+year;}
 	unit<uint32> gisco_grids: storagename = "%projdir%/data_mutations/grid_1km_surf.gpkg", storagetype = "gdal.vect", dialogdata = "LambertEA" {
 		attribute<eea_grids/pm10_p904_time_2012_2023> pm10_rel:= rlookup(GRD_ID, eea_grids/pm10_p904_time_2012_2023/GRD_ID);
 		attribute<eea_grids/pm25_avg_time_2007_2024>  pm25_rel:= rlookup(GRD_ID, eea_grids/pm25_avg_time_2007_2024/GRD_ID);
@@ -61,7 +61,7 @@ container mutations {
 		container no2_vals:= for_each_nedv(eea_years/label, 'float64(eea_grids/no2_avg_time_2010_2023/no2_avg_'+eea_years/year+'[no2_rel])', gisco_grids, float64);
 	}
 	container eea_grids: storagename = "%projdir%/data_mutations/chris_eea_grid.gpkg", storagetype = "gdal.vect" {
-		unit<uint32> pm10_p904_time_2012_2023;
+		unit<uint32> pm10_p904_time_2012_2023 {attribute<float64> pm10_p904_2019:= 0.5d * (pm10_p904_2018 + pm10_p904_2020);}
 		unit<uint32> pm25_avg_time_2007_2024;
 		unit<uint32> o3_p932_time_2012_2023;
 		unit<uint32> no2_avg_time_2010_2023;
